@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fa">
+    <title>MoonRent — Toyota RAV4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, Arial, sans-serif;
+        color: #0b2545;
+        background: #e5ebf0;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --navy: #0b2545;
+        --teal: #0e7490;
+        --gold: #f5b700;
+        --page: #f4f7fa;
+        --muted: #53697a;
+        --line: #dde5ec;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100dvh;
+        place-items: center;
+        background: #e5ebf0;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .screen {
+        position: relative;
+        display: flex;
+        width: min(390px, 100vw);
+        height: min(874.4px, 100dvh);
+        min-height: 560px;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--page);
+        box-shadow: 0 20px 70px rgb(11 37 69 / 18%);
+      }
+
+      .details-content {
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding-bottom: 112px;
+        scrollbar-width: none;
+      }
+
+      .details-content::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hero {
+        position: relative;
+        height: 258px;
+        flex: 0 0 258px;
+        overflow: hidden;
+        background: #c9d9df;
+      }
+
+      .hero-photo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-shade {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 96px;
+        background: linear-gradient(180deg, rgb(0 0 0 / 40%), transparent);
+        pointer-events: none;
+      }
+
+      .round-button {
+        position: absolute;
+        top: 16px;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 95%);
+        box-shadow: 0 4px 6px rgb(0 0 0 / 10%), 0 2px 4px rgb(0 0 0 / 10%);
+        cursor: pointer;
+      }
+
+      .round-button img {
+        display: block;
+        width: 22px;
+        height: 22px;
+      }
+
+      .back-button {
+        left: 16px;
+      }
+
+      .favorite-button {
+        right: 16px;
+      }
+
+      .photo-count {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        margin: 0;
+        padding: 6px 12px;
+        border-radius: 999px;
+        color: #fff;
+        background: rgb(11 37 69 / 90%);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 19.5px;
+      }
+
+      .main-content {
+        padding: 20px 16px 24px;
+      }
+
+      .car-category,
+      .car-title,
+      .car-meta p,
+      .price-card h2,
+      .price-row p,
+      .cancellation-card h2,
+      .cancellation-copy p {
+        margin: 0;
+      }
+
+      .car-category {
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 19.5px;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+      }
+
+      .car-title {
+        height: 40px;
+        padding-top: 4px;
+        color: var(--navy);
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 36px;
+        white-space: nowrap;
+      }
+
+      .car-meta {
+        display: flex;
+        height: 33px;
+        align-items: center;
+        gap: 20px;
+        padding-top: 12px;
+      }
+
+      .meta-item {
+        display: flex;
+        height: 100%;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .meta-item img {
+        display: block;
+        width: 18px;
+        height: 18px;
+      }
+
+      .car-meta p {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 21px;
+        white-space: nowrap;
+      }
+
+      .price-section,
+      .cancellation-section {
+        padding-top: 16px;
+      }
+
+      .price-card,
+      .cancellation-card {
+        padding: 20px;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 5px 11px rgb(11 37 69 / 6%);
+      }
+
+      .price-card h2,
+      .cancellation-card h2 {
+        color: var(--navy);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 28px;
+        white-space: nowrap;
+      }
+
+      .price-rows {
+        display: flex;
+        height: 274.8px;
+        flex-direction: column;
+        padding-top: 20px;
+      }
+
+      .price-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .price-row--rent {
+        min-height: 42px;
+      }
+
+      .price-row--deposit,
+      .price-row--mileage {
+        height: 58px;
+        padding-top: 16px;
+      }
+
+      .price-row--insurance {
+        height: 40px;
+        padding-top: 16px;
+      }
+
+      .price-description {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .price-row .label {
+        color: #42586a;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 24px;
+        white-space: nowrap;
+      }
+
+      .price-row .note {
+        color: #718292;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 18px;
+        white-space: nowrap;
+      }
+
+      .price-row .value {
+        color: var(--navy);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 24px;
+        white-space: nowrap;
+      }
+
+      .price-total {
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 0.8px solid var(--line);
+      }
+
+      .price-total .label {
+        color: var(--navy);
+        font-weight: 700;
+      }
+
+      .price-total .value {
+        font-size: 19px;
+      }
+
+      .cancellation-details {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 16px;
+      }
+
+      .check-mark {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        place-items: center;
+        margin-top: 2px;
+        border-radius: 50%;
+        color: #15803d;
+        background: #e8f4ea;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 28px;
+      }
+
+      .cancellation-copy {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      .cancellation-copy .title {
+        color: var(--navy);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 24px;
+      }
+
+      .cancellation-copy .description {
+        padding-top: 4px;
+        color: #5d7081;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 18px;
+      }
+
+      .booking-bar {
+        position: absolute;
+        z-index: 1;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 80.8px;
+        padding: 12px 16px;
+        border-top: 0.8px solid #e0e7ec;
+        background: rgb(255 255 255 / 95%);
+        backdrop-filter: blur(8px);
+      }
+
+      .booking-button {
+        display: flex;
+        width: 100%;
+        height: 56px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 12px;
+        color: var(--navy);
+        background: var(--gold);
+        box-shadow: 0 8px 11px rgb(245 183 0 / 20%);
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 24px;
+      }
+
+      .booking-button:focus-visible,
+      .round-button:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 3px;
+      }
+
+      @media (max-height: 600px) {
+        .screen {
+          min-height: 0;
+        }
+      }
+
+      @media (max-width: 390px) {
+        body {
+          background: var(--page);
+        }
+
+        .screen {
+          box-shadow: none;
+        }
+      }
+
+      @media (max-width: 359px) {
+        .price-card,
+        .cancellation-card {
+          padding: 16px;
+        }
+
+        .price-row .label {
+          font-size: 14px;
+        }
+
+        .price-row .value {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="screen" id="car-details">
+      <div class="details-content">
+        <section class="hero" aria-label="Toyota RAV4 photos">
+          <img class="hero-photo" src="assets/cars/toyota-rav4-almaty.png" alt="White Toyota RAV4 overlooking Almaty and the mountains">
+          <div class="hero-shade" aria-hidden="true"></div>
+          <button class="round-button back-button" type="button" aria-label="Go back">
+            <img src="assets/icons/details-back.svg" alt="">
+          </button>
+          <button class="round-button favorite-button" type="button" aria-label="Add Toyota RAV4 to favorites">
+            <img src="assets/icons/details-heart.svg" alt="">
+          </button>
+          <p class="photo-count">1 / 4</p>
+        </section>
+
+        <div class="main-content">
+          <section aria-labelledby="car-title">
+            <p class="car-category">Compact SUV</p>
+            <h1 class="car-title" id="car-title">Toyota RAV4</h1>
+            <div class="car-meta" aria-label="Car features">
+              <div class="meta-item">
+                <img src="assets/icons/details-transmission.svg" alt="">
+                <p>Automatic</p>
+              </div>
+              <div class="meta-item">
+                <img src="assets/icons/details-seats.svg" alt="">
+                <p>5 seats</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="price-section" aria-labelledby="price-heading">
+            <div class="price-card">
+              <h2 id="price-heading">Price breakdown</h2>
+              <div class="price-rows">
+                <div class="price-row price-row--rent">
+                  <div class="price-description">
+                    <p class="label">Rent · 3 days</p>
+                    <p class="note">15 000 ₸ per day</p>
+                  </div>
+                  <p class="value">45 000 ₸</p>
+                </div>
+                <div class="price-row price-row--deposit">
+                  <div class="price-description">
+                    <p class="label">Refundable deposit</p>
+                    <p class="note">Returned after inspection</p>
+                  </div>
+                  <p class="value">50 000 ₸</p>
+                </div>
+                <div class="price-row price-row--insurance">
+                  <p class="label">Basic insurance</p>
+                  <p class="value">Included</p>
+                </div>
+                <div class="price-row price-row--mileage">
+                  <div class="price-description">
+                    <p class="label">Mileage limit</p>
+                    <p class="note">200 km per day</p>
+                  </div>
+                  <p class="value">600 km</p>
+                </div>
+                <div class="price-row price-total">
+                  <p class="label">Due at pick-up</p>
+                  <p class="value">95 000 ₸</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="cancellation-section" aria-labelledby="cancellation-heading">
+            <div class="cancellation-card">
+              <h2 id="cancellation-heading">Cancellation</h2>
+              <div class="cancellation-details">
+                <span class="check-mark" aria-hidden="true">✓</span>
+                <div class="cancellation-copy">
+                  <p class="title">Free cancellation</p>
+                  <p class="description">Cancel up to 24 hours before pick-up for a full refund.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="booking-bar">
+        <button class="booking-button" type="button">
+          <span>Book this car</span>
+          <span>45 000 ₸</span>
+        </button>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fa">
+    <title>MoonRent — Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, Arial, sans-serif;
+        color: #0b2545;
+        background: #e5ebf0;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --navy: #0b2545;
+        --teal: #0e7490;
+        --gold: #f5b700;
+        --page: #f4f7fa;
+        --line: #dde5ec;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        background: #e5ebf0;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .screen {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: min(390px, 100vw);
+        height: min(874.4px, 100dvh);
+        min-height: 560px;
+        overflow: hidden;
+        background: var(--page);
+        box-shadow: 0 20px 70px rgb(11 37 69 / 18%);
+      }
+
+      .hero {
+        z-index: 1;
+        flex: 0 0 224px;
+        padding: 32px 20px 40px;
+        color: #fff;
+        background: var(--navy);
+        border-radius: 0 0 28px 28px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 32px;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        place-items: center;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 10%);
+      }
+
+      .brand-mark img {
+        width: 18px;
+        height: 18px;
+      }
+
+      .brand-name {
+        color: #b9dce5;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 21px;
+        letter-spacing: 0.35px;
+      }
+
+      h1 {
+        height: 64px;
+        margin: 0;
+        padding-top: 28px;
+        overflow: hidden;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 36px;
+        white-space: nowrap;
+      }
+
+      .intro {
+        width: 300px;
+        max-width: 100%;
+        margin: 8px 0 0;
+        color: #d5e1ec;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+      }
+
+      .main-content {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-width: none;
+      }
+
+      .main-content::-webkit-scrollbar {
+        display: none;
+      }
+
+      .booking-card {
+        position: relative;
+        margin: -16px 16px 0;
+        padding: 16px;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 10px 17px rgb(11 37 69 / 10%);
+      }
+
+      .booking-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .field {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        height: 68px;
+        min-width: 0;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .field:focus-within {
+        border-color: var(--teal);
+        outline: 2px solid rgb(14 116 144 / 15%);
+        outline-offset: 1px;
+      }
+
+      .field-icon {
+        display: block;
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+      }
+
+      .field-copy {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+      }
+
+      .field-label {
+        color: #66788a;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 18px;
+      }
+
+      .field input {
+        width: 100%;
+        min-width: 0;
+        height: 26px;
+        padding: 2px 0 0;
+        border: 0;
+        outline: 0;
+        color: var(--navy);
+        background: transparent;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+      }
+
+      .chevron {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+      }
+
+      .date-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .date-fields .field {
+        padding-right: 12px;
+        padding-left: 16px;
+      }
+
+      .search-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 56px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 12px;
+        color: var(--navy);
+        background: var(--gold);
+        box-shadow: 0 8px 11px rgb(245 183 0 / 20%);
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 24px;
+      }
+
+      .search-button:hover {
+        background: #eeb000;
+      }
+
+      .search-button:focus-visible,
+      .nav-tab:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 3px;
+      }
+
+      .search-button img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .benefits {
+        margin: 0 16px;
+        padding: 28px 4px 16px;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 19.5px;
+        letter-spacing: 1.56px;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        height: 32px;
+        margin: 0;
+        padding-top: 4px;
+        color: var(--navy);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 28px;
+        white-space: nowrap;
+      }
+
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding-top: 16px;
+      }
+
+      .benefit-card {
+        min-width: 0;
+        height: 141px;
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      .benefit-card--checked {
+        background: #e8f3f5;
+      }
+
+      .benefit-card--pricing {
+        background: #edf5ee;
+      }
+
+      .benefit-icon {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .benefit-icon img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .benefit-card h3 {
+        margin: 12px 0 0;
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 21px;
+        white-space: nowrap;
+      }
+
+      .benefit-card p {
+        margin: 4px 0 0;
+        color: #53697a;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 18px;
+      }
+
+      .bottom-nav {
+        position: absolute;
+        z-index: 2;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        height: 65.8px;
+        padding: 0.8px 8px 7px;
+        border-top: 1px solid #e1e7ec;
+        background: #fff;
+      }
+
+      .nav-tab {
+        display: flex;
+        flex: 1 1 25%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        color: #68798a;
+        background: transparent;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .nav-tab img {
+        width: 21px;
+        height: 21px;
+      }
+
+      .nav-tab span {
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 18px;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .nav-tab[aria-current="page"] {
+        color: var(--teal);
+      }
+
+      .scroll-space {
+        height: 96px;
+      }
+
+      @media (max-width: 359px) {
+        h1 {
+          font-size: 26px;
+        }
+
+        .date-fields {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .benefit-card {
+          padding: 12px;
+        }
+
+        .benefit-card h3 {
+          font-size: 13px;
+        }
+      }
+
+      @media (max-height: 600px) {
+        .screen {
+          min-height: 0;
+        }
+      }
+
+      @media (max-width: 390px) {
+        body {
+          background: var(--page);
+        }
+
+        .screen {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="screen" id="search">
+      <header class="hero">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/icons/507c9.svg" alt="">
+          </span>
+          <span class="brand-name">MOONRENT</span>
+        </div>
+        <h1>Your road starts here</h1>
+        <p class="intro">Reliable cars for city days and mountain escapes.</p>
+      </header>
+
+      <div class="main-content">
+        <section class="booking-card" aria-label="Search for a car">
+          <form class="booking-form" action="#search">
+            <label class="field">
+              <img class="field-icon" src="assets/icons/50dd3.svg" alt="">
+              <span class="field-copy">
+                <span class="field-label">City</span>
+                <input type="text" name="city" value="Almaty" aria-label="City">
+              </span>
+              <img class="chevron" src="assets/icons/154f8.svg" alt="">
+            </label>
+
+            <div class="date-fields">
+              <label class="field">
+                <img class="field-icon" src="assets/icons/a8c88.svg" alt="">
+                <span class="field-copy">
+                  <span class="field-label">Pick-up</span>
+                  <input type="text" name="pickup-date" value="12 May" aria-label="Pick-up date">
+                </span>
+              </label>
+              <label class="field">
+                <img class="field-icon" src="assets/icons/a8c88.svg" alt="">
+                <span class="field-copy">
+                  <span class="field-label">Drop-off</span>
+                  <input type="text" name="dropoff-date" value="15 May" aria-label="Drop-off date">
+                </span>
+              </label>
+            </div>
+
+            <label class="field">
+              <img class="field-icon" src="assets/icons/c7250.svg" alt="">
+              <span class="field-copy">
+                <span class="field-label">Pick-up point</span>
+                <input type="text" name="pickup-point" value="Almaty Airport" aria-label="Pick-up point">
+              </span>
+              <img class="chevron" src="assets/icons/154f8.svg" alt="">
+            </label>
+
+            <button class="search-button" type="submit">
+              <img src="assets/icons/714bd.svg" alt="">
+              <span>Search cars</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="benefits" aria-labelledby="benefits-heading">
+          <p class="eyebrow">Why MoonRent</p>
+          <h2 id="benefits-heading">Drive with confidence</h2>
+          <div class="benefit-grid">
+            <article class="benefit-card benefit-card--checked">
+              <span class="benefit-icon" aria-hidden="true">
+                <img src="assets/icons/1e7ca.svg" alt="">
+              </span>
+              <h3>Checked cars</h3>
+              <p>Inspected before every trip</p>
+            </article>
+            <article class="benefit-card benefit-card--pricing">
+              <span class="benefit-icon" aria-hidden="true">
+                <img src="assets/icons/68745.svg" alt="">
+              </span>
+              <h3>Clear pricing</h3>
+              <p>No surprises at pick-up</p>
+            </article>
+          </div>
+        </section>
+        <div class="scroll-space" aria-hidden="true"></div>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <a class="nav-tab" href="#search" aria-current="page">
+          <img src="assets/icons/61d9e.svg" alt="">
+          <span>Search</span>
+        </a>
+        <a class="nav-tab" href="#trips">
+          <img src="assets/icons/31dde.svg" alt="">
+          <span>My trips</span>
+        </a>
+        <a class="nav-tab" href="#favorites">
+          <img src="assets/icons/0f152.svg" alt="">
+          <span>Favorites</span>
+        </a>
+        <a class="nav-tab" href="#profile">
+          <img src="assets/icons/2de3b.svg" alt="">
+          <span>Profile</span>
+        </a>
+      </nav>
+    </main>
+  </body>
+</html>
